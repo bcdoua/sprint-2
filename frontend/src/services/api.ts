@@ -2,8 +2,8 @@ import axios from "axios";
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 export const api = axios.create({
-  baseURL: "http://192.168.1.102:5000/api", // IP de ton PC
-  timeout: 5000,
+  baseURL: "http://192.168.1.11:5000/api", // IP de ton PC
+  timeout: 10000, // Augmenté de 5s à 10s
 });
 
 // Interceptor pour ajouter le token JWT à chaque requête
@@ -36,6 +36,14 @@ api.interceptors.response.use(
       await AsyncStorage.removeItem('authToken');
       // Vous pouvez ajouter une redirection vers l'écran de connexion ici
     }
+    
+    // Better error logging for network issues
+    if (error.message === 'Network Error') {
+      console.error('🌐 Erreur réseau:', error.message, '- Vérifiez votre connexion et l\'adresse IP du serveur');
+    } else if (error.code === 'ECONNABORTED') {
+      console.error('⏱️ Timeout:', error.message, '- Le serveur backend n\'est peut-être pas actif');
+    }
+    
     return Promise.reject(error);
   }
 );

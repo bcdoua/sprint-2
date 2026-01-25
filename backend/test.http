@@ -1,0 +1,55 @@
+### Variables
+@baseUrl = http://localhost:5000/api
+@token = YOUR_TOKEN_HERE
+
+### Inscription
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "name": "Jean Dupont",
+  "email": "jean@example.com",
+  "password": "password123"
+}
+
+### Connexion
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "jean@example.com",
+  "password": "password123"
+}
+
+### Récupérer le profil
+GET {{baseUrl}}/profile
+Authorization: Bearer {{token}}
+
+### Modifier le profil
+PUT {{baseUrl}}/profile
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Jean Martin",
+  "language": "en",
+  "currency": "EUR"
+}
+
+### Changer le mot de passe
+PUT {{baseUrl}}/profile/password
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "oldPassword": "password123",
+  "newPassword": "newpassword456"
+}
+
+### Exporter les données
+GET {{baseUrl}}/profile/export
+Authorization: Bearer {{token}}
+
+### Supprimer le compte
+DELETE {{baseUrl}}/profile
+Authorization: Bearer {{token}}

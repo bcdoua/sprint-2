@@ -2,8 +2,7 @@ import { useMutation } from '@tanstack/react-query';
 import { api } from '../services/api';
 
 interface RegisterPayload {
-  firstName: string;
-  lastName: string;
+  name: string;
   email: string;
   password: string;
 }
@@ -15,14 +14,8 @@ interface RegisterResponse {
 export const useRegisterMutation = () => {
   return useMutation<RegisterResponse, Error, RegisterPayload>({
     mutationFn: async (payload: RegisterPayload) => {
-      // Combiner firstName et lastName en un seul champ name
-      const registrationData = {
-        name: `${payload.firstName} ${payload.lastName}`,
-        email: payload.email,
-        password: payload.password,
-      };
-      console.log('📝 Données d\'inscription envoyées:', { name: registrationData.name, email: registrationData.email, password: '***' });
-      const response = await api.post('/auth/register', registrationData);
+      console.log('📝 Données d\'inscription envoyées:', { name: payload.name, email: payload.email, password: '***' });
+      const response = await api.post('/auth/register', payload);
       console.log('✅ Réponse du serveur:', response.data);
       return response.data;
     },

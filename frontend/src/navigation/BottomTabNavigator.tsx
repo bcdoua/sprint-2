@@ -9,7 +9,7 @@ import StatsScreen from "../screens/StatsScreen";
 import ActivityScreen from "../screens/activity/ActivityScreen";
 import AddTransactionScreen from "../screens/activity/AddTransactionScreen";
 import CardsScreen from "../screens/CardsScreen";
-import ProfileScreen from "../screens/ProfileScreen";
+import ProfileScreen from "../screens/profile/ProfileScreen";
 
 const Tab = createBottomTabNavigator();
 
